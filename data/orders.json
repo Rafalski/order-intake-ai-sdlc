@@ -1,0 +1,7 @@
+{
+  "orders": [
+    {"order_id": "ORD-1042", "sku": "DESK-LAMP-01", "quantity": 2, "shipping_country": " gb "},
+    {"order_id": "ORD-1043", "sku": "MONITOR-ARM-02", "quantity": 1, "shipping_country": "IE"},
+    {"order_id": "ORD-1044", "sku": "DESK-LAMP-01", "quantity": 0, "shipping_country": "GB"}
+  ]
+}

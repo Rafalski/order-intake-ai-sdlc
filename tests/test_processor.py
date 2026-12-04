@@ -58,7 +58,10 @@ class ProcessorTests(unittest.TestCase):
 
     def test_null_shipping_country_rejects_only_bad_record(self):
         result = process_batch(
-            [order(shipping_country=None), order(order_id="ORD-1046", sku="MONITOR-ARM-02")]
+            [
+                order(shipping_country=None),
+                order(order_id="ORD-1046", sku="MONITOR-ARM-02"),
+            ]
         )
         self.assertEqual(
             result["accepted"], [order(order_id="ORD-1046", sku="MONITOR-ARM-02")]

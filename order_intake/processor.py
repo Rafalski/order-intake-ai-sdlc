@@ -16,7 +16,12 @@ def normalize_order(record: dict) -> dict:
         raise InvalidOrder("sku_required")
     if type(quantity) is not int or quantity <= 0:
         raise InvalidOrder("quantity_must_be_positive_integer")
-    country = record.get("shipping_country").strip().upper()
+    raw_country = record.get("shipping_country")
+    if raw_country is None:
+        raise InvalidOrder("shipping_country_required")
+    if not isinstance(raw_country, str):
+        raise InvalidOrder("shipping_country_invalid")
+    country = raw_country.strip().upper()
     if not country:
         raise InvalidOrder("shipping_country_required")
     if len(country) != 2 or not country.isascii() or not country.isalpha():

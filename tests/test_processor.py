@@ -56,6 +56,19 @@ class ProcessorTests(unittest.TestCase):
         result = process_batch([order(shipping_country="GBR")])
         self.assertEqual(result["rejected"][0]["reason"], "shipping_country_invalid")
 
+    def test_missing_shipping_country_does_not_block_valid_order(self):
+        result = process_batch(
+            [order(order_id="ORD-1045", shipping_country=None), order(order_id="ORD-1046")]
+        )
+        self.assertEqual(result["accepted"], [order(order_id="ORD-1046")])
+        self.assertEqual(
+            result["rejected"],
+            [{"order_id": "ORD-1045", "reason": "shipping_country_required"}],
+        )
+        self.assertEqual(
+            result["summary"], {"received": 2, "accepted": 1, "rejected": 1}
+        )
+
     def test_rejects_missing_order_identifier_and_sku(self):
         for fields in ({"order_id": ""}, {"sku": None}):
             with self.subTest(fields=fields):

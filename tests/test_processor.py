@@ -58,7 +58,10 @@ class ProcessorTests(unittest.TestCase):
 
     def test_missing_shipping_country_does_not_block_valid_order(self):
         result = process_batch(
-            [order(order_id="ORD-1045", shipping_country=None), order(order_id="ORD-1046")]
+            [
+                order(order_id="ORD-1045", shipping_country=None),
+                order(order_id="ORD-1046"),
+            ]
         )
         self.assertEqual(result["accepted"], [order(order_id="ORD-1046")])
         self.assertEqual(
